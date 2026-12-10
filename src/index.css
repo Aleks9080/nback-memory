@@ -1,0 +1,18 @@
+.game-grid {
+  display: grid;
+  gap: 10px;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.game-cell {
+  aspect-ratio: 1;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.game-cell-active {
+  background: #ffc107;
+  border-color: #ffc107;
+}
