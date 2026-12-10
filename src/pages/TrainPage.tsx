@@ -6,6 +6,7 @@ import StatsPanel from '../components/StatsPanel';
 import { useHistory } from '../context/HistoryContext';
 import { useSettings } from '../context/SettingsContext';
 import { useNBackSession } from '../hooks/useNBackSession';
+import { scoreSession } from '../lib/scoring';
 
 export default function TrainPage() {
   const { settings } = useSettings();
@@ -19,6 +20,14 @@ export default function TrainPage() {
   const pressedCurrent = session.currentIndex >= 0
     ? Boolean(session.responses[session.currentIndex])
     : false;
+  const liveScore = running && session.sequence.length > 0
+    ? scoreSession(
+        session.sequence.slice(0, session.currentIndex + 1),
+        session.responses,
+        settings.nBack,
+      )
+    : null;
+  const shownScore = session.result ?? liveScore;
 
   useEffect(() => {
     if (session.status !== 'finished' || !session.result || savedRef.current) {
@@ -104,7 +113,7 @@ export default function TrainPage() {
           <StatsPanel
             currentStep={Math.min(scoredCurrent, scoredTotal)}
             totalSteps={scoredTotal}
-            result={session.result}
+            result={shownScore}
             running={running}
           />
         </Col>
