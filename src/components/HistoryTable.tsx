@@ -36,7 +36,7 @@ export default function HistoryTable({
                 <th>Режим</th>
                 <th>Сетка</th>
                 <th>Скорость</th>
-                <th>Стимулов</th>
+                <th>Повторения</th>
                 <th>Попадания</th>
                 <th>Пропуски</th>
                 <th>Ложные</th>

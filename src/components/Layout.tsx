@@ -30,7 +30,7 @@ export default function Layout() {
         </Container>
       </Navbar>
 
-      <main className="py-4">
+      <main className="py-4 flex-fill">
         <Outlet />
       </main>
 

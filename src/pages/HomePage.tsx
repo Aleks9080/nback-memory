@@ -71,13 +71,13 @@ export default function HomePage() {
     <Container>
       <Row className="align-items-center mb-4">
         <Col lg={7}>
-          <h1 className="mb-3">Тренажёр рабочей памяти N-back</h1>
+          <h1 className="mb-3 text-center text-lg-start">Тренажёр рабочей памяти N-back</h1>
           <p className="lead">
             На экране появляется сетка, в одной из клеток по очереди подсвечивается
             позиция. Нужно нажать кнопку «Совпадает», если текущая позиция
             повторяет ту, которая была N шагов назад.
           </p>
-          <div className="d-flex flex-wrap gap-2">
+          <div className="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start">
             <Button href="#/train" variant="primary" size="lg">
               <i className="bi bi-play-fill me-1" />
               К тренировке
