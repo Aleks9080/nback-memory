@@ -22,7 +22,7 @@ export default function HistoryTable({
   const rows = [...sessions].reverse();
 
   return (
-    <Card className="mb-3">
+    <Card className="mb-3 shadow-sm">
       <Card.Body>
         <Card.Title>История сессий</Card.Title>
 

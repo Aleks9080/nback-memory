@@ -10,7 +10,7 @@ export default function SettingsPanel({ disabled = false }: SettingsPanelProps) 
   const { settings, updateSettings } = useSettings();
 
   return (
-    <Card className="mb-3">
+    <Card className="mb-3 shadow-sm">
       <Card.Body>
         <Card.Title>Настройки</Card.Title>
 
@@ -30,7 +30,7 @@ export default function SettingsPanel({ disabled = false }: SettingsPanelProps) 
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="trialsSelect">
-          <Form.Label>Число зачётных стимулов</Form.Label>
+          <Form.Label>Число повторений</Form.Label>
           <Form.Select
             value={settings.trials}
             disabled={disabled}
@@ -57,11 +57,12 @@ export default function SettingsPanel({ disabled = false }: SettingsPanelProps) 
             <option value={2}>2×2</option>
             <option value={3}>3×3</option>
             <option value={4}>4×4</option>
+            <option value={5}>5×5</option>
           </Form.Select>
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="speedRange">
-          <Form.Label>Скорость предъявления: {settings.intervalMs} мс</Form.Label>
+          <Form.Label>Скорость: {settings.intervalMs} мс</Form.Label>
           <Form.Range
             min={1000}
             max={3200}

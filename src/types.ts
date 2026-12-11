@@ -1,6 +1,6 @@
 export type NBackLevel = 1 | 2 | 3;
 
-export type GridSize = 2 | 3 | 4;
+export type GridSize = 2 | 3 | 4 | 5;
 
 export interface GameSettings {
   nBack: NBackLevel;

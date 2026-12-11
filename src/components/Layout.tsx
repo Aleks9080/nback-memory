@@ -4,7 +4,7 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 export default function Layout() {
   return (
     <>
-      <Navbar bg="dark" variant="dark" expand="md">
+      <Navbar bg="dark" variant="dark" expand="md" className="border-bottom border-secondary-subtle">
         <Container>
           <Navbar.Brand as={Link} to="/">
             <i className="bi bi-grid-3x3-gap-fill me-2" />

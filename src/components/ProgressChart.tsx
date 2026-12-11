@@ -25,7 +25,7 @@ export default function ProgressChart({
   }));
 
   return (
-    <Card className="mb-3">
+    <Card className="mb-3 shadow-sm">
       <Card.Body>
         <Card.Title>График прогресса</Card.Title>
 
@@ -34,11 +34,22 @@ export default function ProgressChart({
         ) : (
           <ResponsiveContainer width="100%" height={300}>
             <LineChart data={data} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis domain={[0, 100]} tickFormatter={(value: number) => `${value}%`} />
-              <Tooltip />
-              <Line type="monotone" dataKey="accuracy" name="Точность" stroke="#0d6efd" strokeWidth={2} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#495057" />
+              <XAxis dataKey="name" tick={{ fill: '#adb5bd' }} />
+              <YAxis
+                domain={[0, 100]}
+                tick={{ fill: '#adb5bd' }}
+                tickFormatter={(value: number) => `${value}%`}
+              />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#212529',
+                  borderColor: '#495057',
+                  color: '#f8f9fa',
+                }}
+                labelStyle={{ color: '#f8f9fa' }}
+              />
+              <Line type="monotone" dataKey="accuracy" name="Точность" stroke="#6ea8fe" strokeWidth={2} />
             </LineChart>
           </ResponsiveContainer>
         )}

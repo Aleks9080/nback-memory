@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Alert, Button, Col, Container, Row } from 'react-bootstrap';
+import { Alert, Badge, Button, Col, Container, Row } from 'react-bootstrap';
 import GameGrid from '../components/GameGrid';
 import SettingsPanel from '../components/SettingsPanel';
 import StatsPanel from '../components/StatsPanel';
@@ -56,21 +56,25 @@ export default function TrainPage() {
   return (
     <Container>
       <Row>
-        <Col lg={8}>
-          <h1 className="mb-2">Тренировка</h1>
-          <p className="text-muted">
-            {settings.nBack}-back · сетка {settings.gridSize}×{settings.gridSize} ·{' '}
-            {settings.intervalMs} мс
-          </p>
+        <Col lg={8} className="order-lg-2">
+          <h1 className="mb-3">Тренировка</h1>
+          <div className="d-flex flex-wrap gap-2 mb-3">
+            <Badge bg="primary">{settings.nBack}-back</Badge>
+            <Badge bg="secondary">
+              Сетка {settings.gridSize}×{settings.gridSize}
+            </Badge>
+            <Badge bg="secondary">{settings.trials} повторений</Badge>
+            <Badge bg="secondary">{settings.intervalMs} мс</Badge>
+          </div>
 
           <GameGrid
             gridSize={settings.gridSize}
             activePosition={session.activePosition}
           />
 
-          <div className="text-center mt-3">
-            {!running ? (
-              <Button variant="primary" onClick={handleStart}>
+          <div className="d-flex gap-2 mt-3 mx-auto" style={{ maxWidth: 340 }}>
+            {session.status === 'idle' ? (
+              <Button variant="primary" size="lg" className="flex-fill" onClick={handleStart}>
                 <i className="bi bi-play-fill me-1" />
                 Начать
               </Button>
@@ -79,43 +83,54 @@ export default function TrainPage() {
                 <Button
                   variant="success"
                   size="lg"
+                  className="flex-fill"
                   onClick={session.pressMatch}
-                  disabled={pressedCurrent}
-                  className="me-2"
+                  disabled={!running || pressedCurrent}
                 >
                   <i className="bi bi-check-lg me-1" />
                   Совпадает
                 </Button>
-                <Button variant="outline-danger" onClick={session.stopSession}>
+                <Button
+                  variant="outline-danger"
+                  size="lg"
+                  className="flex-fill"
+                  onClick={session.stopSession}
+                >
                   <i className="bi bi-x-lg me-1" />
                   Сбросить
                 </Button>
               </>
             )}
           </div>
-
-          {session.status === 'running' && (
-            <p className="text-muted text-center mt-2 mb-0">
-              Зачётный стимул {Math.min(scoredCurrent, scoredTotal)} из {scoredTotal}
-            </p>
-          )}
-
-          {session.status === 'finished' && session.result && (
-            <Alert variant="success" className="mt-3">
-              Сессия завершена. Точность: {session.result.accuracy}%. Результат
-              сохранён в историю, его можно посмотреть на странице статистики.
-            </Alert>
-          )}
         </Col>
 
-        <Col lg={4} className="mt-3 mt-lg-0">
-          <SettingsPanel disabled={running} />
-          <StatsPanel
-            currentStep={Math.min(scoredCurrent, scoredTotal)}
-            totalSteps={scoredTotal}
-            result={shownScore}
-            running={running}
-          />
+        <Col lg={4} className="mt-3 mt-lg-0 order-lg-1">
+          {session.status === 'idle' ? (
+            <SettingsPanel />
+          ) : (
+            <>
+              <StatsPanel
+                currentStep={Math.min(scoredCurrent, scoredTotal)}
+                totalSteps={scoredTotal}
+                result={shownScore}
+                running={running}
+              />
+              {session.status === 'finished' && session.result && (
+                <Alert
+                  variant="success"
+                  className="mb-3 text-white"
+                  style={{
+                    backgroundColor: 'var(--bs-success)',
+                    borderColor: 'var(--bs-success)',
+                  }}
+                >
+                  Сессия завершена. Точность: {session.result.accuracy}%. Результат
+                  сохранён в историю, его можно посмотреть на{' '}
+                  <Alert.Link href="#/stats" className="text-white">странице статистики</Alert.Link>.
+                </Alert>
+              )}
+            </>
+          )}
         </Col>
       </Row>
     </Container>
